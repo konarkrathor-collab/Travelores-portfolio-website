@@ -3,6 +3,7 @@
 - Overview
 Travelores is a full-stack web application designed to provide users with carefully curated travel itineraries. It features a custom-built front-end for browsing travel plans and a robust Node.js backend connected to a MySQL database to handle data management and user interactions seamlessly. 
 
+
 - Project Screenshots
 
 
