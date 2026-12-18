@@ -3,7 +3,6 @@ CREATE DATABASE IF NOT EXISTS travelores_db;
 USE travelores_db;
 
 -- 2. Create the users table (Parent Table)
--- This exactly matches the fetch payload from your frontend
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -28,7 +27,21 @@ CREATE TABLE IF NOT EXISTS wishlist (
     INDEX idx_country (country_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Optional: Create the view to easily check registrations
+
+-- 4. Itineraries saved by logged-in users
+CREATE TABLE IF NOT EXISTS itineraries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    destination_name VARCHAR(120) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_itinerary_user FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_itinerary_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 5. Optional: Create the view to easily check registrations
 CREATE OR REPLACE VIEW user_registrations AS
 SELECT 
     id,
